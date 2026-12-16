@@ -24,7 +24,7 @@ do
     echo "$instance Instance ID: $instance_id"
 
     # Step-4: Fetch private IP for backend instances, public IP for frontend
-    if [ instance != "frontend"]; then
+    if [ $instance != "frontend"]; then
         IP=$(aws ec2 describe-instances \
             --instance-ids $instance_id \
             --query 'Reservations[].Instances[].PrivateIpAddress' \
@@ -38,6 +38,7 @@ do
             --output text
         )
         r53_record="${domain_name}"
+    fi
 
     # Step-5: Update Route53 DNS record
     echo "Record: ${r53_record}"
