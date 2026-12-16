@@ -17,14 +17,14 @@ do
         --instance-type $instance_type \
         --security-groups "roboshop-common" "roboshop-$instance" \
         --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]' \
-        --query 'Instances[0].InstanceId'
+        --query 'Instances[0].InstanceId' \
         --output text
     )
 
     echo "$instance Instance ID: $instance_id"
 
     # Step-4: Fetch private IP for backend instances, public IP for frontend
-    if [ $instance != "frontend"]; then
+    if [ $instance != "frontend" ]; then
         IP=$(aws ec2 describe-instances \
             --instance-ids $instance_id \
             --query 'Reservations[].Instances[].PrivateIpAddress' \
