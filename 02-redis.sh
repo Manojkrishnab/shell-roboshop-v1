@@ -20,15 +20,15 @@ timestamp(){
     date "+%F %T"
 }
 
-validate() {
+validate(){
     if [ $1 -ne 0 ]; then
-        echo -e "${timestamp} [ERROR] ${2}...${R}FAILED${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [ERROR] ${2}...${R}FAILED${N}" | tee -a $logs_file
         exit 1
     else
-        echo -e "${timestamp} [INFO] ${2}...${G}SUCCESS${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [INFO] ${2}...${G}SUCCESS${N}" | tee -a $logs_file
 }
 
-echo "${timestamp} [INFO] ==== Script started execution ====" | tee -a $logs_file
+echo "$(timestamp) [INFO] ==== Script started execution ====" | tee -a $logs_file
 
 dnf module disable redis -y &>> $logs_file
 dnf module enable redis:7 -y &>> $logs_file
@@ -42,5 +42,5 @@ systemctl enable redis &>> $logs_file
 systemctl start redis &>> $logs_file
 validate $? "Enable and Start Redis"
 
-echo "${timestamp} [INFO] Script execution completed in $SECONDS seconds"
-echo "${timestamp} [INFO] === Script execution completed ===" | tee -a $logs_file
+echo "$(timestamp) [INFO] Script execution completed in $SECONDS seconds"
+echo "$(timestamp) [INFO] === Script execution completed ===" | tee -a $logs_file
